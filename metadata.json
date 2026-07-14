@@ -1,0 +1,8 @@
+{
+  "name": "Web site : Sat Gelsin",
+  "description": "Sat, Kirala, Takas Yap - Yapay zeka destekli ikinci el alışveriş ve takas platformu",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

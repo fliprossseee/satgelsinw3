@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "357094419676",
+    "project_id": "satgelsin-6fb4d",
+    "storage_bucket": "satgelsin-6fb4d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:357094419676:android:da3c24429b4b199fd65819",
+        "android_client_info": {
+          "package_name": "com.aistudio.satgelsin.xqyptz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBoChu5fKJLWYWtKhhseSdbp6bNF0-wuKA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

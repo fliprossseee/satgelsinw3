@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sat Gelsin | Sat, Kirala, Takas Yap - Yapay Zeka Destekli İkinci El Platformu</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Sat Gelsin ile saniyeler içinde ilan verin! Satış, kiralama ve takas seçenekleriyle yapay zeka destekli akıllı, güvenli ve gerçek zamanlı alışveriş platformu.">
+  <meta name="keywords" content="ikinci el, sat gelsin, takas, kiralama, emlak, araç, elektronik, yapay zeka ilan">
+  <meta name="author" content="Sat Gelsin Inc.">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://satgelsin-6fb4d.web.app/">
+  <meta property="og:title" content="Sat Gelsin | Sat, Kirala, Takas Yap">
+  <meta property="og:description" content="Yapay zeka destekli ikinci el alışveriş, takas ve kiralama platformu.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://satgelsin-6fb4d.web.app/">
+  <meta property="twitter:title" content="Sat Gelsin | Sat, Kirala, Takas Yap">
+  <meta property="twitter:description" content="Yapay zeka destekli ikinci el alışveriş, takas ve kiralama platformu.">
+  <meta property="twitter:image" content="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Fonts & Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandNavy: '#0F172A',
+            brandBluePremium: '#0D2B6B',
+            brandOrange: '#E65100',
+            brandOrangeLight: '#F57C00',
+            brandBgLight: '#FAFAFA',
+            brandBgDark: '#121212',
+            premium: {
+              bg: '#FAFAFA',
+              bgDark: '#121212',
+              card: '#FFFFFF',
+              cardDark: '#1E293B',
+              primary: '#0F172A',
+              accent: '#E65100',
+              accentDark: '#F57C00',
+              textPrimary: '#0F172A',
+              textPrimaryDark: '#FAFAFA',
+              textSecondary: '#5B5F62',
+              textSecondaryDark: '#94A3B8',
+              divider: '#ECECEC',
+              dividerDark: '#334155'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .dark body {
+      background-color: #121212;
+      color: #FAFAFA;
+    }
+    html:not(.dark) body {
+      background-color: #FAFAFA;
+      color: #0F172A;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    .dark ::-webkit-scrollbar-track {
+      background: #0F172A;
+    }
+    html:not(.dark) ::-webkit-scrollbar-track {
+      background: #F7F8FA;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    html:not(.dark) ::-webkit-scrollbar-thumb {
+      background: #ECECEC;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .gradient-accent {
+      background: linear-gradient(135deg, #FF8A00 0%, #E65100 100%);
+    }
+    .gradient-gold {
+      background: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%);
+    }
+    .shimmer {
+      background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+      background-size: 200% 100%;
+      animation: shimmerAnimation 1.5s infinite;
+    }
+    @keyframes shimmerAnimation {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+  </style>
+
+  <!-- Firebase Compat SDKs (Provides high-compatibility for cPanel, WebViews and older browsers without type="module" issues) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+
+  <!-- Structured Data JSON-LD for SEO -->
+  <script id="seo-json-ld" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Sat Gelsin",
+    "url": "https://satgelsin-6fb4d.web.app/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://satgelsin-6fb4d.web.app/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col antialiased bg-[#F7F8FA] dark:bg-[#0F172A] text-[#1A1A1A] dark:text-[#F1F5F9] transition-colors duration-200">
+
+  <!-- TOP HEADER / NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-[#0F172A] border-b border-[#1E293B] text-white transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-3">
+      <!-- Top Row -->
+      <div class="flex items-center justify-between h-14">
+        <!-- Logo -->
+        <a href="/" onclick="navigateToPage('home'); return false;" class="flex items-center space-x-3 group">
+          <img src="assets/satgelsinlogov2.png" alt="Sat Gelsin Logo" class="h-10 sm:h-12 w-auto object-contain group-hover:scale-105 transition-all">
+          <span class="hidden lg:block text-[10px] text-slate-400 font-bold tracking-widest uppercase self-center mt-1">Sat • Kirala • Takas</span>
+        </a>
+
+        <!-- Location Selection -->
+        <div class="flex items-center space-x-1 bg-slate-850 hover:bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full text-xs cursor-pointer transition-all">
+          <span class="material-icons-outlined text-[#E65100] text-sm">place</span>
+          <select id="header-location-select" onchange="handleLocationFilter(this.value)" class="bg-transparent text-white font-semibold focus:outline-none cursor-pointer pr-1">
+            <option value="Tümü" class="bg-[#0F172A]" selected>Tüm Türkiye</option>
+            <option value="location_gps" class="bg-[#0F172A] text-orange-500 font-bold">📍 Cihazımın Konumunu Kullan</option>
+            <option value="İstanbul" class="bg-[#0F172A]">İstanbul</option>
+            <option value="Ankara" class="bg-[#0F172A]">Ankara</option>
+            <option value="İzmir" class="bg-[#0F172A]">İzmir</option>
+            <option value="Bursa" class="bg-[#0F172A]">Bursa</option>
+            <option value="Antalya" class="bg-[#0F172A]">Antalya</option>
+          </select>
+        </div>
+
+        <!-- Right Side Controls -->
+        <nav class="flex items-center space-x-2 sm:space-x-4">
+          <!-- Theme Toggle -->
+          <button onclick="toggleTheme()" class="p-2 text-slate-300 hover:text-[#E65100] rounded-full hover:bg-slate-800 transition-all" title="Koyu/Açık Tema Değiştir">
+            <span class="material-icons-outlined block" id="theme-toggle-icon">dark_mode</span>
+          </button>
+
+          <!-- Chat Icon -->
+          <a href="#chat" id="nav-chat-btn" onclick="navigateToPage('chat'); return false;" class="relative text-slate-300 hover:text-[#E65100] p-2 transition-colors">
+            <span class="material-icons-outlined">chat_bubble_outline</span>
+            <span id="chat-count-badge" class="hidden absolute -top-1 -right-1 bg-blue-600 text-[10px] text-white font-extrabold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+          </a>
+
+          <!-- Notification Bell -->
+          <button onclick="alert('Yeni bildiriminiz bulunmuyor.')" class="relative text-slate-300 hover:text-[#E65100] p-2 transition-colors" title="Bildirimler">
+            <span class="material-icons-outlined">notifications</span>
+            <span class="absolute top-1.5 right-1.5 bg-[#E65100] rounded-full w-2 h-2 border border-[#0F172A]"></span>
+          </button>
+
+          <!-- Favorites -->
+          <a href="#favorites" onclick="navigateToPage('favorites'); return false;" class="relative text-slate-300 hover:text-[#E65100] p-2 transition-colors" title="Favoriler">
+            <span class="material-icons-outlined">favorite_border</span>
+            <span id="fav-count-badge" class="hidden absolute -top-1 -right-1 bg-[#E65100] text-[10px] text-white font-extrabold rounded-full w-4 h-4 flex items-center justify-center">0</span>
+          </a>
+
+          <!-- Add Listing CTA -->
+          <button onclick="openAddListingPage();" class="gradient-accent text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-lg shadow-orange-600/20 hover:opacity-90 active:scale-95 transition-all flex items-center space-x-1">
+            <span class="material-icons-outlined text-sm">add</span>
+            <span class="hidden sm:inline">İlan Ver</span>
+          </button>
+
+          <!-- Admin Panel -->
+          <a href="#admin" id="nav-admin-btn" onclick="navigateToPage('admin'); return false;" class="hidden border border-[#E65100]/50 bg-orange-950/20 text-[#E65100] font-bold text-xs px-3 py-2 rounded-full hover:bg-[#E65100] hover:text-white transition-colors">
+            <i class="fa-solid fa-gauge mr-1"></i> Admin
+          </a>
+
+          <!-- Profile -->
+          <div class="relative" id="user-menu-container">
+            <button id="auth-trigger-btn" onclick="toggleAuthModal()" class="border border-slate-700 bg-slate-800 text-white font-bold text-xs px-3 py-2 rounded-full hover:bg-slate-700 transition-all">
+              Giriş Yap
+            </button>
+            
+            <div id="user-profile-widget" class="hidden flex items-center space-x-1 cursor-pointer p-1 rounded-full hover:bg-slate-800" onclick="toggleProfileDropdown()">
+              <img id="user-widget-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="Avatar" class="w-8 h-8 rounded-full border border-slate-700 object-cover">
+              <span class="material-icons-outlined text-slate-400 text-sm">expand_more</span>
+            </div>
+
+            <!-- Profile Dropdown -->
+            <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-slate-800 border border-slate-700 shadow-2xl z-50 overflow-hidden py-1 text-white">
+              <div class="px-4 py-3 border-b border-slate-700">
+                <p class="text-xs text-slate-400">Giriş yapıldı</p>
+                <p id="dropdown-user-email" class="text-sm font-extrabold text-white truncate">email@example.com</p>
+                <div id="kyc-verified-badge" class="hidden mt-1 inline-flex items-center space-x-1 text-[10px] text-green-400 font-bold bg-green-950/30 px-2 py-0.5 rounded-full border border-green-800/50">
+                  <span class="material-icons-outlined text-[12px]">verified</span>
+                  <span>Kimlik Doğrulandı</span>
+                </div>
+              </div>
+              <a href="#profile" onclick="navigateToPage('profile'); toggleProfileDropdown(); return false;" class="flex items-center space-x-3 px-4 py-3 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">
+                <span class="material-icons-outlined text-sm">person</span>
+                <span class="text-xs font-bold">Profil Bilgilerim</span>
+              </a>
+              <a href="#mylistings" onclick="navigateToPage('mylistings'); toggleProfileDropdown(); return false;" class="flex items-center space-x-3 px-4 py-3 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">
+                <span class="material-icons-outlined text-sm">format_list_bulleted</span>
+                <span class="text-xs font-bold">Yayınladığım İlanlar</span>
+              </a>
+              <hr class="border-slate-700">
+              <button onclick="handleLogout(); toggleProfileDropdown();" class="w-full flex items-center space-x-3 px-4 py-3 text-red-400 hover:bg-red-950/20 transition-colors">
+                <span class="material-icons-outlined text-sm">logout</span>
+                <span class="text-xs font-bold">Çıkış Yap</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Search Bar & Filter Toggle -->
+      <div class="flex items-center space-x-2 w-full">
+        <div class="relative flex-1">
+          <span class="material-icons-outlined text-slate-400 absolute left-3.5 top-2.5 text-lg">search</span>
+          <input type="text" id="global-search-input-field" oninput="handleSearch(this.value)" placeholder="Ürün, marka, kategori, konum ara..." class="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl py-2 pl-11 pr-4 text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#E65100] focus:border-transparent transition-all">
+        </div>
+        
+        <!-- Filter Toggle Button -->
+        <button onclick="toggleAdvancedFilters()" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-750 p-2 rounded-xl transition-all" title="Gelişmiş Filtreler">
+          <span class="material-icons-outlined block text-lg">tune</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ADVANCED FILTERS PANEL (Initially Hidden) -->
+  <div id="advanced-filters-panel" class="hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 py-4 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2" id="listing-type-filters">
+        <button onclick="filterByType('Hepsi')" class="type-filter-btn px-4 py-2 rounded-full font-bold text-xs bg-[#E65100] text-white shadow-lg transition-all" data-type="Hepsi">Hepsi</button>
+        <button onclick="filterByType('Sat')" class="type-filter-btn px-4 py-2 rounded-full font-bold text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:text-white hover:bg-[#E65100] transition-all" data-type="Sat">Satılık</button>
+        <button onclick="filterByType('Kirala')" class="type-filter-btn px-4 py-2 rounded-full font-bold text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:text-white hover:bg-blue-600 transition-all" data-type="Kirala">Kiralık</button>
+        <button onclick="filterByType('Takas')" class="type-filter-btn px-4 py-2 rounded-full font-bold text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:text-white hover:bg-emerald-600 transition-all" data-type="Takas">Takaslık</button>
+      </div>
+
+      <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-1">
+          <input type="number" id="min-price-filter" placeholder="Min ₺" oninput="applyAdvancedPriceFilters()" class="w-24 bg-white dark:bg-slate-850 border border-slate-300 dark:border-slate-750 text-slate-800 dark:text-slate-200 text-xs px-2 py-2 rounded-lg focus:outline-none focus:border-[#E65100]">
+          <span class="text-slate-400 dark:text-slate-500">-</span>
+          <input type="number" id="max-price-filter" placeholder="Max ₺" oninput="applyAdvancedPriceFilters()" class="w-24 bg-white dark:bg-slate-850 border border-slate-300 dark:border-slate-750 text-slate-800 dark:text-slate-200 text-xs px-2 py-2 rounded-lg focus:outline-none focus:border-[#E65100]">
+        </div>
+        <button onclick="clearAllFilters()" class="text-xs text-slate-400 hover:text-[#E65100] font-extrabold underline transition-all">Temizle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN BODY WRAPPER -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- PAGE: HOME (LISTINGS, HERO, CATEGORIES) -->
+    <section id="page-home" class="space-y-8">
+      
+      <!-- HERO BANNER -->
+      <div class="relative rounded-3xl overflow-hidden bg-[#0F172A] border border-slate-800 p-6 md:p-12 flex flex-col md:flex-row items-center justify-between shadow-2xl transition-all">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#E65100]/15 to-transparent pointer-events-none"></div>
+        <div class="space-y-4 max-w-lg z-10">
+          <div class="inline-flex items-center space-x-2 bg-orange-950/40 border border-orange-500/30 text-[#F57C00] text-xs font-bold px-3.5 py-1 rounded-full">
+            <span class="animate-pulse block w-2 h-2 rounded-full bg-[#E65100]"></span>
+            <span>YAPAY ZEKA DESTEKLİ GÜVENLİ PAZAR YERİ</span>
+          </div>
+          <h1 class="text-3xl md:text-5xl font-black tracking-tight leading-none text-white font-display">
+            Sat, Kirala, <span class="text-[#F57C00]">Takas Yap!</span>
+          </h1>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+            Türkiye\'nin ilk yapay zeka denetimli akıllı ilan platformu. Fotoğraf yükleyin, gerisini yapay zeka saniyeler içinde tamamlasın.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button onclick="openAddListingPage();" class="bg-[#E65100] hover:bg-[#F57C00] text-white font-black text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-xl shadow-orange-900/30 transition-all active:scale-95">
+              Hemen İlan Oluştur
+            </button>
+            <button onclick="document.getElementById('listings-container-title').scrollIntoView({behavior: 'smooth'})" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all">
+              İlanları Keşfet
+            </button>
+          </div>
+        </div>
+        <div class="hidden md:block w-72 h-48 lg:w-96 lg:h-56 relative z-10 flex-shrink-0 ml-6">
+          <div class="w-full h-full rounded-2xl bg-slate-900/50 backdrop-blur-md border border-slate-800 flex items-center justify-center p-6 text-center space-y-3">
+            <div class="space-y-2">
+              <span class="material-icons-outlined text-[#F57C00] text-5xl">psychology</span>
+              <p class="text-xs font-extrabold text-white uppercase tracking-widest font-display">Akıllı İlan Güvenliği</p>
+              <p class="text-[10px] text-slate-400 leading-normal">Tüm ilan görselleri ve açıklamaları dolandırıcılık tespiti ve doğru fiyatlandırma için yapay zeka tarafından analiz edilir.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HORIZONTAL CATEGORY SCROLL -->
+      <div class="space-y-3">
+        <h2 class="text-md sm:text-lg font-black text-slate-800 dark:text-white font-display tracking-tight">Kategorileri Keşfet</h2>
+        <div class="flex overflow-x-auto pb-3 gap-5 scrollbar-none select-none" id="categories-grid-container">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- YAPAY ZEKA ÖNERİLERİ SECTION -->
+      <div id="ai-recommendations-section" class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="material-icons-outlined text-orange-500 text-lg animate-pulse">auto_awesome</span>
+            <h2 class="text-md sm:text-lg font-black text-slate-800 dark:text-white font-display tracking-tight">Yapay Zeka Önerileri</h2>
+          </div>
+          <a href="#" onclick="clearAllFilters(); return false;" class="text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-[#E65100] transition-colors">Tümünü Gör &gt;</a>
+        </div>
+        <div class="flex overflow-x-auto pb-3 gap-4 scrollbar-none snap-x" id="ai-recommendations-container">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- ÖNE ÇIKAN İLANLAR SECTION -->
+      <div id="featured-listings-section" class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="material-icons-outlined text-[#E65100] text-lg">local_fire_department</span>
+            <h2 class="text-md sm:text-lg font-black text-slate-800 dark:text-white font-display tracking-tight">Öne Çıkan İlanlar</h2>
+          </div>
+          <a href="#" onclick="clearAllFilters(); return false;" class="text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-[#E65100] transition-colors">Tümünü Gör &gt;</a>
+        </div>
+        <div class="flex overflow-x-auto pb-3 gap-4 scrollbar-none snap-x" id="featured-listings-container">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- AI SUPPORT SMART PRICING BANNER (ROBOT DESIGN) -->
+      <div onclick="openPricePredictor()" class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-[#070d19] to-[#0d213e] border border-blue-900/30 p-5 flex items-center justify-between shadow-2xl cursor-pointer group hover:border-orange-500/30 transition-all">
+        <div class="space-y-1 z-10 max-w-[65%]">
+          <div class="text-[10px] text-orange-400 font-extrabold tracking-widest">AI DESTEKLİ</div>
+          <h3 class="text-sm sm:text-base font-black text-white font-display leading-tight">
+            Akıllı Fiyat Önerisi Alın!
+          </h3>
+          <p class="text-[10px] text-slate-300 leading-normal font-medium">
+            İlanınızı piyasaya en uygun fiyattan girin.
+          </p>
+          <div class="pt-2 flex">
+            <span class="inline-flex items-center space-x-1 bg-[#E65100] text-white text-[10px] font-bold px-3 py-1.5 rounded-xl shadow-lg shadow-orange-600/30 group-hover:bg-orange-500 transition-all">
+              <span>Fiyat Önerisi Al</span>
+              <span class="material-icons-outlined text-xs">arrow_forward</span>
+            </span>
+          </div>
+        </div>
+        <!-- Beautiful Robot Face Avatar SVG -->
+        <div class="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 relative z-10 flex items-center justify-center mr-2">
+          <svg class="w-full h-full text-blue-400" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="40" fill="#0c1a30" stroke="#1e3a8a" stroke-width="2"/>
+            <rect x="30" y="38" width="40" height="26" rx="6" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+            <circle cx="40" cy="51" r="4" fill="#60a5fa" class="animate-pulse"/>
+            <circle cx="60" cy="51" r="4" fill="#60a5fa" class="animate-pulse"/>
+            <path d="M45 58H55" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+            <path d="M50 20V30" stroke="#3b82f6" stroke-width="2"/>
+            <circle cx="50" cy="18" r="3" fill="#ef4444"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- PREMIUM VITRIN (SHOWCASE) -->
+      <div id="vitrin-section" class="space-y-4 hidden">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="material-icons-outlined text-[#E65100]">stars</span>
+            <h2 class="text-md sm:text-lg font-black text-slate-800 dark:text-white font-display tracking-tight">Premium Vitrin</h2>
+          </div>
+          <span class="text-[9px] bg-amber-500/10 text-amber-500 font-extrabold px-2.5 py-1 rounded-full border border-amber-500/25 tracking-wide">ÖNE ÇIKANLAR</span>
+        </div>
+        <div class="flex overflow-x-auto pb-3 gap-4 scrollbar-none snap-x" id="vitrin-listings-container">
+          <!-- Populated dynamically with premium listing cards -->
+        </div>
+      </div>
+
+      <!-- STANDART LISTINGS GRID -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-3">
+          <h2 id="listings-container-title" class="text-md sm:text-lg font-black text-slate-800 dark:text-white font-display tracking-tight">Tüm İlanlar</h2>
+          <span id="listings-count" class="text-xs text-slate-400 font-bold bg-slate-100 dark:bg-slate-850 px-2.5 py-1 rounded-full">Yükleniyor...</span>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6" id="listings-grid-view">
+          <!-- Simulated loading shimmer layout -->
+          <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 rounded-2xl overflow-hidden h-72 shimmer"></div>
+          <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/50 rounded-2xl overflow-hidden h-72 shimmer"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- PAGE: FAVORITES -->
+    <section id="page-favorites" class="hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-black text-white">Favori İlanlarım</h2>
+        <button onclick="navigateToPage('home')" class="text-xs text-slate-400 hover:text-orange-500 flex items-center space-x-1 font-bold">
+          <span class="material-icons-outlined text-sm">arrow_back</span>
+          <span>Ana Sayfaya Dön</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="favorites-grid-view">
+        <div class="col-span-full py-12 text-center text-slate-500">Favori ilanınız bulunmamaktadır.</div>
+      </div>
+    </section>
+
+    <!-- PAGE: MY LISTINGS -->
+    <section id="page-mylistings" class="hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-black text-white">Yayınladığım İlanlar</h2>
+        <button onclick="navigateToPage('home')" class="text-xs text-slate-400 hover:text-orange-500 flex items-center space-x-1 font-bold">
+          <span class="material-icons-outlined text-sm">arrow_back</span>
+          <span>Ana Sayfaya Dön</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="mylistings-grid-view">
+        <div class="col-span-full py-12 text-center text-slate-500">Henüz bir ilan yayınlamadınız.</div>
+      </div>
+    </section>
+
+    <!-- PAGE: PROFILE -->
+    <section id="page-profile" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-7xl mx-auto">
+        
+        <!-- Left Side: Profile Summary Card -->
+        <div class="lg:col-span-4 bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-2xl space-y-6 self-start">
+          <div class="flex flex-col items-center space-y-3">
+            <div class="relative">
+              <img id="profile-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="w-24 h-24 rounded-full border-2 border-orange-500 object-cover">
+              <span id="kyc-verified-badge" class="hidden absolute bottom-0 right-0 bg-green-500 text-white rounded-full p-1 border-2 border-slate-800 flex items-center justify-center shadow" title="Doğrulanmış Üye">
+                <span class="material-icons text-xs">verified</span>
+              </span>
+            </div>
+            <h3 id="profile-name" class="text-lg font-extrabold text-white">Kullanıcı Adı</h3>
+            <span id="profile-trust-badge" class="bg-orange-950 text-orange-400 border border-orange-800/50 text-[10px] font-extrabold px-3 py-1 rounded-full">AI Güven Puanı: 85/100</span>
+          </div>
+
+          <div class="space-y-4 pt-4 border-t border-slate-700">
+            <div class="flex justify-between items-center bg-slate-900/50 p-3 rounded-lg">
+              <span class="text-xs text-slate-400 font-bold">E-Posta</span>
+              <span id="profile-email" class="text-xs font-semibold text-slate-200">email@example.com</span>
+            </div>
+            <div class="flex justify-between items-center bg-slate-900/50 p-3 rounded-lg">
+              <span class="text-xs text-slate-400 font-bold">Telefon Numarası</span>
+              <span id="profile-phone" class="text-xs font-semibold text-slate-200">+90 555 123 45 67</span>
+            </div>
+            <div class="flex justify-between items-center bg-slate-900/50 p-3 rounded-lg">
+              <span class="text-xs text-slate-400 font-bold">Kimlik (KYC) Durumu</span>
+              <span id="profile-kyc-status" class="text-xs font-bold text-red-400">Doğrulanmamış</span>
+            </div>
+          </div>
+
+          <div class="pt-4 flex flex-col gap-2">
+            <button onclick="switchProfileTab('kyc')" class="w-full border border-orange-600/50 bg-orange-950/20 text-orange-400 text-xs font-extrabold p-3 rounded-xl hover:bg-orange-600 hover:text-white transition-all flex items-center justify-center space-x-1">
+              <span class="material-icons-outlined text-sm">verified</span>
+              <span>Selfie ile KYC Doğrula</span>
+            </button>
+            <button onclick="handleLogout()" class="w-full bg-red-600/20 text-red-400 hover:bg-red-600 hover:text-white text-xs font-extrabold p-3 rounded-xl transition-all">
+              Çıkış Yap
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Side: Interactive Tabs and Contents -->
+        <div class="lg:col-span-8 bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-2xl space-y-6">
+          
+          <!-- Profile Navigation Tabs -->
+          <div class="border-b border-slate-700 overflow-x-auto scrollbar-none">
+            <div class="flex space-x-6 min-w-max pb-2.5 text-xs font-black uppercase tracking-wider">
+              <button onclick="switchProfileTab('listings')" id="profile-tab-listings" class="profile-tab-btn border-b-2 border-orange-500 text-white pb-2 transition-all flex items-center space-x-1">
+                <span class="material-icons-outlined text-sm">sell</span>
+                <span>İlanlarım</span>
+              </button>
+              <button onclick="switchProfileTab('expired')" id="profile-tab-expired" class="profile-tab-btn text-slate-400 hover:text-white pb-2 transition-all flex items-center space-x-1">
+                <span class="material-icons-outlined text-sm">hourglass_disabled</span>
+                <span>Süresi Dolanlar</span>
+              </button>
+              <button onclick="switchProfileTab('sold')" id="profile-tab-sold" class="profile-tab-btn text-slate-400 hover:text-white pb-2 transition-all flex items-center space-x-1">
+                <span class="material-icons-outlined text-sm">task_alt</span>
+                <span>Sattıklarım</span>
+              </button>
+              <button onclick="switchProfileTab('favorites')" id="profile-tab-favorites" class="profile-tab-btn text-slate-400 hover:text-white pb-2 transition-all flex items-center space-x-1">
+                <span class="material-icons-outlined text-sm">favorite_border</span>
+                <span>Favorilerim</span>
+              </button>
+              <button onclick="switchProfileTab('messages')" id="profile-tab-messages" class="profile-tab-btn text-slate-400 hover:text-white pb-2 transition-all flex items-center space-x-1">
+                <span class="material-icons-outlined text-sm">mail_outline</span>
+                <span>Mesajlarım</span>
+              </button>
+              <button onclick="switchProfileTab('reviews')" id="profile-tab-reviews" class="profile-tab-btn text-slate-400 hover:text-white pb-2 transition-all flex items-center space-x-1">
+                <span class="material-icons-outlined text-sm">reviews</span>
+                <span>Yorumlar</span>
+              </button>
+              <button onclick="switchProfileTab('support')" id="profile-tab-support" class="profile-tab-btn text-slate-400 hover:text-white pb-2 transition-all flex items-center space-x-1">
+                <span class="material-icons-outlined text-sm">support_agent</span>
+                <span>Destek</span>
+              </button>
+              <button onclick="switchProfileTab('edit')" id="profile-tab-edit" class="profile-tab-btn text-slate-400 hover:text-white pb-2 transition-all flex items-center space-x-1">
+                <span class="material-icons-outlined text-sm">edit</span>
+                <span>Profil Düzenle</span>
+              </button>
+              <button onclick="switchProfileTab('kyc')" id="profile-tab-kyc" class="profile-tab-btn text-slate-400 hover:text-white pb-2 transition-all flex items-center space-x-1">
+                <span class="material-icons-outlined text-sm">verified</span>
+                <span>KYC Doğrulama</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB CONTENT: listings -->
+          <div id="profile-tab-content-listings" class="profile-tab-content space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="profile-mylistings-grid">
+              <div class="col-span-full py-12 text-center text-slate-500 text-xs">Yükleniyor...</div>
+            </div>
+          </div>
+
+          <!-- TAB CONTENT: expired -->
+          <div id="profile-tab-content-expired" class="profile-tab-content hidden space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div class="bg-slate-900/40 border border-slate-700/50 rounded-2xl p-4 flex flex-col justify-between opacity-75">
+                <div class="space-y-2">
+                  <span class="bg-slate-800 text-slate-400 text-[10px] font-bold px-2 py-0.5 rounded">Süresi Dolan</span>
+                  <h4 class="text-sm font-bold text-white">Eski Model Ahşap Masa</h4>
+                  <p class="text-xs text-slate-400">Yayınlanma: 30 gün önce • Süre bitti</p>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button onclick="republishListing()" class="flex-1 py-2 bg-[#E65100] text-white text-[10px] font-bold rounded-lg hover:bg-orange-600 transition-all">Yeniden Yayınla</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB CONTENT: sold -->
+          <div id="profile-tab-content-sold" class="profile-tab-content hidden space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div class="bg-slate-900/40 border border-slate-700/50 rounded-2xl p-4 flex flex-col justify-between opacity-75">
+                <div class="space-y-2">
+                  <span class="bg-green-950 text-green-400 text-[10px] font-bold px-2 py-0.5 rounded border border-green-900/30">Satıldı</span>
+                  <h4 class="text-sm font-bold text-white">Philips Akıllı TV 55"</h4>
+                  <p class="text-xs text-slate-400">₺14.500 ile Güvenli Ödeme üzerinden satıldı.</p>
+                </div>
+                <p class="text-[10px] text-green-400 font-medium mt-2">Alıcı Değerlendirmesi: ⭐⭐⭐⭐⭐ (5/5)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB CONTENT: favorites -->
+          <div id="profile-tab-content-favorites" class="profile-tab-content hidden space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="profile-favorites-grid">
+              <div class="col-span-full py-12 text-center text-slate-500 text-xs">Yükleniyor...</div>
+            </div>
+          </div>
+
+          <!-- TAB CONTENT: messages -->
+          <div id="profile-tab-content-messages" class="profile-tab-content hidden space-y-4">
+            <div class="space-y-3" id="profile-messages-list">
+              <div class="py-6 text-center text-slate-500 text-xs">Yükleniyor...</div>
+            </div>
+          </div>
+
+          <!-- TAB CONTENT: reviews -->
+          <div id="profile-tab-content-reviews" class="profile-tab-content hidden space-y-4">
+            <div class="bg-slate-900/40 border border-slate-700/50 p-4 rounded-xl space-y-4">
+              <div class="flex items-center space-x-3">
+                <span class="text-3xl font-black text-white">4.8</span>
+                <div>
+                  <div class="flex text-amber-500 text-sm">
+                    <span class="material-icons text-xs">star</span>
+                    <span class="material-icons text-xs">star</span>
+                    <span class="material-icons text-xs">star</span>
+                    <span class="material-icons text-xs">star</span>
+                    <span class="material-icons text-xs">star_half</span>
+                  </div>
+                  <span class="text-[10px] text-slate-400">Toplam 24 değerlendirme baz alınmıştır.</span>
+                </div>
+              </div>
+              <div class="space-y-3 border-t border-slate-700/50 pt-4">
+                <div class="text-xs bg-slate-900/50 p-3 rounded-lg space-y-1">
+                  <div class="flex justify-between items-center">
+                    <span class="font-bold text-slate-200">Ahmet Yılmaz</span>
+                    <span class="text-[10px] text-slate-400">12.06.2026</span>
+                  </div>
+                  <p class="text-slate-300">"Çok güvenilir bir satıcı, kiralık araç işleminde hiç sorun yaşamadık, sözleşmeyi de anında hazırladı."</p>
+                </div>
+                <div class="text-xs bg-slate-900/50 p-3 rounded-lg space-y-1">
+                  <div class="flex justify-between items-center">
+                    <span class="font-bold text-slate-200">Elif Demir</span>
+                    <span class="text-[10px] text-slate-400">28.05.2026</span>
+                  </div>
+                  <p class="text-slate-300">"Takas işleminde çok yardımcı oldu. Tertemiz Philips TV'yi anında takasladık."</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB CONTENT: support -->
+          <div id="profile-tab-content-support" class="profile-tab-content hidden space-y-4">
+            <div class="bg-slate-900/40 border border-slate-700/50 p-4 rounded-xl space-y-4">
+              <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider">7/24 Yapay Zeka Canlı Destek Talebi</h4>
+              <div class="space-y-3">
+                <input type="text" id="support-subject" placeholder="Destek Konusu" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+                <textarea id="support-message" rows="3" placeholder="Sorununuzu veya talebinizi detaylıca açıklayın..." class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600"></textarea>
+                <button onclick="submitSupportRequest()" class="w-full py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs rounded-lg transition-all">Talebi Gönder</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB CONTENT: edit -->
+          <div id="profile-tab-content-edit" class="profile-tab-content hidden space-y-4">
+            <div class="bg-slate-900/40 border border-slate-700/50 p-4 rounded-xl space-y-4">
+              <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider">Profil Bilgilerini Düzenle</h4>
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-[10px] text-slate-400 font-bold mb-1">Adınız Soyadınız</label>
+                  <input type="text" id="edit-profile-name" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 font-bold mb-1">Telefon Numaranız</label>
+                  <input type="text" id="edit-profile-phone" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+                </div>
+                <button onclick="saveProfileDetails()" class="w-full py-2.5 bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs rounded-lg transition-all">Kaydet</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB CONTENT: kyc -->
+          <div id="profile-tab-content-kyc" class="profile-tab-content hidden space-y-4">
+            <div class="bg-slate-900/40 border border-slate-700/50 p-5 rounded-xl space-y-4">
+              <div class="flex items-center space-x-2 text-orange-400 font-bold text-xs">
+                <span class="material-icons-outlined text-lg">face</span>
+                <span>GÜVENLİ KYC & SELFIE DOĞRULAMA SİSTEMİ</span>
+              </div>
+              <p class="text-xs text-slate-400">M3 standardına uygun yapay zeka entegreli kimlik doğrulaması. Kameranızı açıp yüzünüzü daire içine ortalayarak selfie çekin.</p>
+              
+              <div class="flex flex-col items-center justify-center space-y-3">
+                <!-- Camera Container -->
+                <div class="relative w-64 h-64 rounded-full border-4 border-orange-500/50 overflow-hidden bg-slate-950 flex items-center justify-center shadow-2xl">
+                  <video id="kyc-video" class="absolute inset-0 w-full h-full object-cover hidden" autoplay playsinline></video>
+                  <img id="kyc-preview-img" class="absolute inset-0 w-full h-full object-cover hidden" src="" alt="Selfie Önizleme">
+                  <!-- Placeholder overlay -->
+                  <div id="kyc-placeholder" class="flex flex-col items-center justify-center space-y-1 text-slate-500">
+                    <span class="material-icons-outlined text-5xl">photo_camera</span>
+                    <span class="text-[10px] font-bold">Kamera Hazır Değil</span>
+                  </div>
+                </div>
+                
+                <canvas id="kyc-canvas" class="hidden" width="320" height="320"></canvas>
+                
+                <div class="flex gap-2 w-full max-w-xs">
+                  <button id="btn-kyc-start" onclick="startKycCamera()" type="button" class="flex-1 py-2 bg-slate-800 text-slate-300 hover:text-white border border-slate-700 text-xs font-bold rounded-lg transition-all flex items-center justify-center space-x-1">
+                    <span class="material-icons-outlined text-sm">videocam</span>
+                    <span>Kamerayı Aç</span>
+                  </button>
+                  <button id="btn-kyc-capture" onclick="captureKycSelfie()" type="button" disabled class="flex-1 py-2 bg-orange-600 disabled:opacity-50 text-white text-xs font-bold rounded-lg transition-all flex items-center justify-center space-x-1">
+                    <span class="material-icons-outlined text-sm">camera_alt</span>
+                    <span>Fotoğraf Çek</span>
+                  </button>
+                </div>
+                
+                <!-- Progress status bar -->
+                <div id="kyc-progress-container" class="w-full max-w-xs space-y-1.5 hidden">
+                  <div class="flex justify-between items-center text-[10px] text-slate-400 font-bold uppercase">
+                    <span>Yüz Biyometrisi Analiz Ediliyor</span>
+                    <span id="kyc-progress-percentage">0%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-slate-850 overflow-hidden border border-slate-800">
+                    <div id="kyc-progress-bar" class="h-full bg-green-500 rounded-full" style="width: 0%"></div>
+                  </div>
+                </div>
+                
+                <button id="btn-kyc-verify" onclick="submitKycVerification()" type="button" disabled class="w-full max-w-xs py-3 bg-green-600 hover:bg-green-700 text-white text-xs font-black rounded-lg transition-all flex items-center justify-center space-x-1.5 shadow-lg shadow-green-900/20">
+                  <span class="material-icons-outlined text-sm">verified_user</span>
+                  <span>Kimliğimi Yapay Zeka ile Doğrula</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE: DETAILED LISTING PREVIEW -->
+    <section id="page-detail" class="hidden space-y-6">
+      <button onclick="navigateToPage('home')" class="text-xs text-slate-400 hover:text-orange-500 flex items-center space-x-1 font-bold">
+        <span class="material-icons-outlined text-sm">arrow_back</span>
+        <span>Geri Dön</span>
+      </button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8" id="listing-detail-container">
+        <!-- Content injected dynamically via renderListingDetail(...) -->
+      </div>
+    </section>
+
+    <!-- PAGE: REALTIME CHAT -->
+    <section id="page-chat" class="hidden h-[600px] flex rounded-2xl overflow-hidden bg-slate-800 border border-slate-700 shadow-2xl">
+      <!-- Chats list sidebar -->
+      <div class="w-full md:w-80 border-r border-slate-700 flex flex-col h-full bg-slate-900/40">
+        <div class="p-4 border-b border-slate-700 flex items-center justify-between">
+          <h2 class="text-md font-extrabold text-white">Sohbetler</h2>
+          <span class="material-icons-outlined text-slate-400 text-sm">question_answer</span>
+        </div>
+        <div class="flex-grow overflow-y-auto" id="chats-sidebar-list">
+          <div class="p-8 text-center text-xs text-slate-500">Sohbet bulunmamaktadır.</div>
+        </div>
+      </div>
+
+      <!-- Active chat conversation area -->
+      <div class="hidden md:flex flex-grow flex-col h-full bg-slate-900/10" id="chat-conversation-wrapper">
+        <div class="p-4 border-b border-slate-700 bg-slate-800 flex items-center justify-between" id="active-chat-header">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-orange-600/20 flex items-center justify-center text-orange-500 font-extrabold text-sm" id="active-chat-avatar">S</div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-200" id="active-chat-user-name">Alıcı / Satıcı</h3>
+              <p class="text-[10px] text-slate-400" id="active-chat-listing-title">İlan Adı</p>
+            </div>
+          </div>
+          <span class="text-sm font-extrabold text-orange-500" id="active-chat-price">₺0.00</span>
+        </div>
+
+        <div class="flex-grow p-4 overflow-y-auto space-y-4" id="chat-messages-container">
+          <!-- Messages will stream here -->
+        </div>
+
+        <div class="p-4 bg-slate-800/80 border-t border-slate-700 flex items-center space-x-3">
+          <button onclick="sendSimulatedLocationMessage()" class="p-2 text-slate-400 hover:text-orange-500 hover:bg-slate-700 rounded-full transition-colors" title="Konum Gönder">
+            <span class="material-icons-outlined">place</span>
+          </button>
+          <input type="text" id="chat-message-input" onkeydown="if(event.key === 'Enter') sendChatMessage()" placeholder="Mesajınızı yazın..." class="flex-grow bg-slate-900 border border-slate-700 text-slate-200 text-sm px-4 py-2.5 rounded-full focus:outline-none focus:ring-2 focus:ring-orange-600 focus:border-transparent">
+          <button onclick="sendChatMessage()" class="w-10 h-10 gradient-accent rounded-full flex items-center justify-center text-white hover:opacity-90 active:scale-95 transition-all">
+            <span class="material-icons-outlined">send</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE: ADD NEW LISTING -->
+    <section id="page-add" class="hidden max-w-3xl mx-auto bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+        <h2 class="text-xl font-extrabold text-white">Yeni İlan Oluşturucu</h2>
+        <button onclick="navigateToPage('home')" class="text-xs text-slate-400 hover:text-orange-500 font-bold">Vazgeç</button>
+      </div>
+
+      <!-- Creation Type Tabs -->
+      <div class="grid grid-cols-2 gap-2 bg-slate-900 p-1.5 rounded-xl border border-slate-700">
+        <button type="button" onclick="switchAddMode('ai')" id="add-mode-btn-ai" class="py-2.5 rounded-lg text-xs font-black tracking-wide uppercase transition-all bg-[#E65100] text-white">
+          <span class="flex items-center justify-center space-x-1.5">
+            <span class="material-icons-outlined text-sm">psychology</span>
+            <span>Yapay Zeka Destekli İlan</span>
+          </span>
+        </button>
+        <button type="button" onclick="switchAddMode('manual')" id="add-mode-btn-manual" class="py-2.5 rounded-lg text-xs font-black tracking-wide uppercase transition-all text-slate-400 hover:text-white hover:bg-slate-750">
+          <span class="flex items-center justify-center space-x-1.5">
+            <span class="material-icons-outlined text-sm">edit_note</span>
+            <span>Manuel İlan Verme</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Raw text quick analysis block -->
+      <div id="ai-quick-generator-section" class="bg-orange-950/20 border border-orange-900/50 rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2 text-orange-400 font-bold text-xs">
+            <span class="material-icons-outlined text-lg animate-bounce">psychology</span>
+            <span>HIZLI İLAN OLUŞTURUCU (GEMINI AI)</span>
+          </div>
+          <span class="bg-orange-950 text-orange-400 font-bold text-[9px] px-2 py-0.5 rounded border border-orange-900/50">OTOMATİK DOLDURMA</span>
+        </div>
+        <p class="text-xs text-slate-400">Ürününüzü sıradan kelimelerle tanıtın (Örn: "Temiz 2020 BMW 320i, hasarsız, siyah, Ankara'da kiralık, günlük 2500 tl"). Yapay zeka tüm formu anında dolduracaktır.</p>
+        <div class="flex gap-2">
+          <textarea id="ai-raw-description" rows="2" placeholder="Ürününüzün hikayesini buraya yazın..." class="flex-grow bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600"></textarea>
+          <button type="button" onclick="analyzeListingWithGemini()" id="ai-analyze-btn" class="gradient-accent text-white font-bold text-xs px-4 py-2 rounded-lg hover:opacity-95 transition-all flex flex-col items-center justify-center space-y-1">
+            <span class="material-icons-outlined text-md">magic_button</span>
+            <span>Çözümle</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MAIN STANDARD FORM -->
+      <form id="add-listing-form" onsubmit="handleFormSubmission(event)" class="space-y-6">
+        
+        <!-- Category & Segmented Type Selection -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+          <div class="sm:col-span-4">
+            <label class="block text-xs text-slate-400 font-bold uppercase tracking-wider mb-2">Kategori</label>
+            <select id="form-category" onchange="toggleCategorySpecificForm()" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+              <option value="Araç">Araç</option>
+              <option value="Emlak">Emlak</option>
+              <option value="Elektronik">Elektronik</option>
+              <option value="Giyim">Giyim</option>
+              <option value="Ev Eşyası">Ev Eşyası</option>
+              <option value="Motosiklet">Motosiklet</option>
+              <option value="Diğer">Diğer</option>
+            </select>
+          </div>
+          <div class="sm:col-span-8 space-y-2">
+            <label class="block text-xs text-slate-400 font-bold uppercase tracking-wider">İşlem Türü</label>
+            <div class="grid grid-cols-3 gap-2 bg-slate-900 p-1 rounded-xl border border-slate-700">
+              <button type="button" onclick="setFormListingType('Sat')" id="form-type-btn-sat" class="py-2.5 rounded-lg text-xs font-black tracking-wide uppercase transition-all bg-[#E65100] text-white">
+                <span class="flex items-center justify-center space-x-1">
+                  <span class="material-icons-outlined text-xs">sell</span>
+                  <span>Satılık</span>
+                </span>
+              </button>
+              <button type="button" onclick="setFormListingType('Kirala')" id="form-type-btn-kirala" class="py-2.5 rounded-lg text-xs font-black tracking-wide uppercase transition-all text-slate-400 hover:text-white hover:bg-slate-750">
+                <span class="flex items-center justify-center space-x-1">
+                  <span class="material-icons-outlined text-xs">key</span>
+                  <span>Kiralık</span>
+                </span>
+              </button>
+              <button type="button" onclick="setFormListingType('Takas')" id="form-type-btn-takas" class="py-2.5 rounded-lg text-xs font-black tracking-wide uppercase transition-all text-slate-400 hover:text-white hover:bg-slate-750">
+                <span class="flex items-center justify-center space-x-1">
+                  <span class="material-icons-outlined text-xs">swap_horiz</span>
+                  <span>Takaslık</span>
+                </span>
+              </button>
+            </div>
+            <input type="hidden" id="form-listing-type" value="Sat">
+          </div>
+        </div>
+
+        <!-- DYNAMIC FIELDS BASED ON TRANSACTION TYPE -->
+        <!-- Rent Fields -->
+        <div id="type-rent-specs" class="hidden bg-slate-900/40 p-4 border border-slate-700/80 rounded-xl space-y-4">
+          <h3 class="text-xs text-orange-400 font-bold uppercase tracking-wider flex items-center space-x-1">
+            <span class="material-icons-outlined text-sm">key</span>
+            <span>Kiralama Detayları</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Kiralama Süresi (Örn: Günlük, Aylık, Yıllık)</label>
+              <input type="text" id="form-rent-duration" placeholder="Aylık" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Depozito Tutarı (₺)</label>
+              <input type="number" id="form-rent-deposit" placeholder="0" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+            </div>
+          </div>
+        </div>
+
+        <!-- Trade Fields -->
+        <div id="type-trade-specs" class="hidden bg-slate-900/40 p-4 border border-slate-700/80 rounded-xl space-y-4">
+          <h3 class="text-xs text-orange-400 font-bold uppercase tracking-wider flex items-center space-x-1">
+            <span class="material-icons-outlined text-sm">swap_horiz</span>
+            <span>Takas Koşulları</span>
+          </h3>
+          <div>
+            <label class="block text-[11px] text-slate-400 font-medium mb-1">Takasta Karşılığında Ne İstiyorsunuz?</label>
+            <input type="text" id="form-trade-wanted" placeholder="Benzer değerde telefon veya binek araç takası kabul edilir" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+          </div>
+        </div>
+
+        <!-- Title & Description -->
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs text-slate-400 font-bold uppercase tracking-wider mb-2">İlan Başlığı</label>
+            <input type="text" id="form-title" required placeholder="Lütfen başlığı girin..." class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="block text-xs text-slate-400 font-bold uppercase tracking-wider">Ayrıntılı Açıklama</label>
+              <button type="button" onclick="enhanceDescriptionWithAI()" class="text-[10px] text-orange-400 hover:text-orange-300 font-bold flex items-center space-x-1">
+                <span class="material-symbols-outlined text-[12px]">magic_button</span>
+                <span>AI ile Profesyonelleştir</span>
+              </button>
+            </div>
+            <textarea id="form-description" required rows="6" placeholder="Ürün özellikleri, kullanım durumu, garanti durumu vb. detayları yazın..." class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600"></textarea>
+          </div>
+        </div>
+
+        <!-- Price, Location, Delivery -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <label id="form-price-label" class="block text-xs text-slate-400 font-bold uppercase tracking-wider">Fiyat (₺)</label>
+              <button type="button" onclick="openPricePredictorFromForm()" class="text-[10px] text-orange-400 hover:text-orange-300 font-bold flex items-center space-x-1">
+                <span class="material-icons-outlined text-xs">psychology</span>
+                <span>Fiyat Önerisi Al</span>
+              </button>
+            </div>
+            <input type="number" id="form-price" required placeholder="0.00" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+          </div>
+          <div>
+            <div class="flex justify-between items-center mb-2">
+              <label class="block text-xs text-slate-400 font-bold uppercase tracking-wider">Şehir, İlçe</label>
+              <button type="button" onclick="useDeviceLocationForForm()" class="text-[10px] text-orange-400 hover:text-orange-300 font-bold flex items-center space-x-1">
+                <span class="material-icons-outlined text-xs">my_location</span>
+                <span>Konum Bul</span>
+              </button>
+            </div>
+            <div id="location-input-wrapper">
+              <input type="text" id="form-location" placeholder="İstanbul, Kadıköy" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+            </div>
+            <div id="location-select-wrapper" class="hidden mt-2">
+              <select id="form-location-select" onchange="document.getElementById('form-location').value = this.value" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+                <option value="">-- Şehir Seçin (Manuel) --</option>
+                <option value="İstanbul, Kadıköy">İstanbul, Kadıköy</option>
+                <option value="İstanbul, Beşiktaş">İstanbul, Beşiktaş</option>
+                <option value="Ankara, Çankaya">Ankara, Çankaya</option>
+                <option value="İzmir, Karşıyaka">İzmir, Karşıyaka</option>
+                <option value="Bursa, Nilüfer">Bursa, Nilüfer</option>
+                <option value="Antalya, Muratpaşa">Antalya, Muratpaşa</option>
+                <option value="Muğla, Bodrum">Muğla, Bodrum</option>
+                <option value="Kocaeli, İzmit">Kocaeli, İzmit</option>
+                <option value="Adana, Seyhan">Adana, Seyhan</option>
+              </select>
+            </div>
+          </div>
+          <div id="form-delivery-container">
+            <label class="block text-xs text-slate-400 font-bold uppercase tracking-wider mb-2">Teslimat Türü</label>
+            <select id="form-delivery" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+              <option value="Her İkisi">Her İkisi</option>
+              <option value="Elden Teslim" selected>Elden Teslim</option>
+              <option value="Kargo">Kargo</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- CATEGORY SPECIFIC: VEHICLE (Dynamic) -->
+        <div id="category-vehicle-specs" class="hidden bg-slate-900/40 p-4 border border-slate-700 rounded-xl space-y-4">
+          <h3 class="text-xs text-slate-300 font-bold uppercase tracking-wider flex items-center space-x-1">
+            <span class="material-icons-outlined text-sm">directions_car</span>
+            <span>Araç Teknik Detayları (Sahibinden Tarzı)</span>
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Marka</label>
+              <select id="vehicle-brand" onchange="handleVehicleBrandChange()" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+                <option value="">Seçiniz</option>
+                <option value="BMW">BMW</option>
+                <option value="Mercedes">Mercedes</option>
+                <option value="Volkswagen">Volkswagen</option>
+                <option value="Audi">Audi</option>
+                <option value="Renault">Renault</option>
+                <option value="Tesla">Tesla</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Model</label>
+              <select id="vehicle-model" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+                <option value="">Önce Marka Seçiniz</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Motor</label>
+              <select id="vehicle-engine" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+                <option value="">Önce Marka Seçiniz</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Yıl</label>
+              <input type="number" id="vehicle-year" placeholder="2020" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Kilometre (KM)</label>
+              <input type="number" id="vehicle-km" placeholder="50000" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Yakıt Türü</label>
+              <select id="vehicle-fuel" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+                <option value="Benzin">Benzin</option>
+                <option value="Dizel">Dizel</option>
+                <option value="Hibrit">Hibrit</option>
+                <option value="Elektrik">Elektrik</option>
+                <option value="LPG">LPG & Benzin</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Vites Türü</label>
+              <select id="vehicle-gear" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+                <option value="Otomatik">Otomatik</option>
+                <option value="Manuel">Manuel</option>
+                <option value="Yarı Otomatik">Yarı Otomatik</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Boya / Değişen Durumu</label>
+              <select id="vehicle-damage" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+                <option value="Tamamen Orijinal / Boyasız">Tamamen Orijinal / Boyasız</option>
+                <option value="Lokal Boyalı">Lokal Boyalı</option>
+                <option value="Komple Boyalı">Komple Boyalı</option>
+                <option value="Değişen Parçalı">Değişen Parçalı</option>
+                <option value="Hasar Kayıtlı">Hasar Kayıtlı</option>
+                <option value="Ağır Hasar Kayıtlı">Ağır Hasar Kayıtlı</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Renk</label>
+              <input type="text" id="vehicle-color" placeholder="Siyah, Beyaz..." class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+            </div>
+          </div>
+        </div>
+
+        <!-- CATEGORY SPECIFIC: REAL ESTATE (Dynamic) -->
+        <div id="category-estate-specs" class="hidden bg-slate-900/40 p-4 border border-slate-700 rounded-xl space-y-4">
+          <h3 class="text-xs text-slate-300 font-bold uppercase tracking-wider flex items-center space-x-1">
+            <span class="material-icons-outlined text-sm">home</span>
+            <span>Emlak Teknik Detayları</span>
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Brüt m²</label>
+              <input type="number" id="estate-sqm" placeholder="120" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Net m²</label>
+              <input type="number" id="estate-net-sqm" placeholder="100" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Oda Sayısı</label>
+              <select id="estate-rooms" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+                <option value="1+1">1+1</option>
+                <option value="2+1">2+1</option>
+                <option value="3+1" selected>3+1</option>
+                <option value="4+1">4+1</option>
+                <option value="5+1 ve üzeri">5+1 ve üzeri</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Bulunduğu Kat</label>
+              <select id="estate-floor" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+                <option value="Giriş Katı">Giriş Katı</option>
+                <option value="1. Kat">1. Kat</option>
+                <option value="2. Kat">2. Kat</option>
+                <option value="3. Kat" selected>3. Kat</option>
+                <option value="4. Kat">4. Kat</option>
+                <option value="5. Kat">5. Kat</option>
+                <option value="Ara Kat">Ara Kat</option>
+                <option value="En Üst Kat">En Üst Kat</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Kat Sayısı (Bina Kat Sayısı)</label>
+              <input type="number" id="estate-floors" placeholder="5" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Bina Yaşı</label>
+              <select id="estate-age" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+                <option value="Sıfır (Yeni)">Sıfır (Yeni)</option>
+                <option value="1-5 Yıl">1-5 Yıl</option>
+                <option value="6-10 Yıl">6-10 Yıl</option>
+                <option value="11-15 Yıl">11-15 Yıl</option>
+                <option value="16-20 Yıl">16-20 Yıl</option>
+                <option value="21 Yıl ve üzeri">21 Yıl ve üzeri</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Balkon Sayısı</label>
+              <select id="estate-balcony" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+                <option value="Yok">Yok</option>
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+                <option value="3 ve üzeri">3 ve üzeri</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Asansör</label>
+              <select id="estate-elevator" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+                <option value="true">Var</option>
+                <option value="false">Yok</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Isınma Türü</label>
+              <select id="estate-heating" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+                <option value="Doğalgaz (Kombi)">Doğalgaz (Kombi)</option>
+                <option value="Merkezi (Pay Ölçer)">Merkezi (Pay Ölçer)</option>
+                <option value="Klima">Klima</option>
+                <option value="Soba">Soba</option>
+                <option value="Yerden Isıtma">Yerden Isıtma</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Bahçe Durumu</label>
+              <select id="estate-garden" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+                <option value="Bahçesiz">Bahçesiz</option>
+                <option value="Bahçeli">Bahçeli</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Otopark Durumu</label>
+              <select id="estate-parking" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+                <option value="Otoparksız">Otoparksız</option>
+                <option value="Otoparklı (Açık)">Otoparklı (Açık)</option>
+                <option value="Otoparklı (Kapalı)">Otoparklı (Kapalı)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 font-medium mb-1">Aidat (₺)</label>
+              <input type="number" id="estate-dues" placeholder="150" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2 rounded focus:outline-none focus:border-orange-600">
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Media Input -->
+        <div>
+          <label class="block text-xs text-slate-400 font-bold uppercase tracking-wider mb-2">İlan Fotoğrafları</label>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            <!-- Drag and Drop/Click File Uploader Card -->
+            <div onclick="triggerImageUpload()" class="border-2 border-dashed border-slate-700 hover:border-orange-500 rounded-xl p-5 flex flex-col items-center justify-center bg-slate-900/60 cursor-pointer transition-all space-y-2 group min-h-[140px]">
+              <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 group-hover:text-orange-500 group-hover:bg-orange-500/10 transition-all">
+                <span class="material-icons-outlined text-xl">cloud_upload</span>
+              </div>
+              <div class="text-center">
+                <p class="text-xs font-bold text-slate-200">Fotoğraf Yüklemek İçin Tıklayın</p>
+                <p class="text-[10px] text-slate-400 mt-1">Sürükle bırak yapabilir veya bilgisayarınızdan seçebilirsiniz.</p>
+              </div>
+              <input type="file" id="form-image-file" class="hidden" accept="image/*" multiple onchange="handleImageFileSelect(event)">
+            </div>
+            
+            <!-- Live Preview grid -->
+            <div class="border border-slate-700/60 rounded-xl p-3 bg-slate-900/20 flex flex-col justify-between">
+              <span class="text-[10px] text-slate-400 font-bold uppercase block mb-2">Yüklenen Fotoğraflar (Önizleme)</span>
+              <div id="form-images-preview-grid" class="grid grid-cols-4 gap-2 flex-grow">
+                <!-- Empty placeholder -->
+                <div class="col-span-full py-6 text-center text-slate-500 text-[10px] flex flex-col items-center justify-center space-y-1">
+                  <span class="material-icons-outlined text-2xl opacity-40">collections</span>
+                  <span>Henüz fotoğraf yüklenmedi</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Quick Presets -->
+          <div class="mt-4">
+            <span class="text-[10px] text-slate-400 font-bold uppercase block mb-2">Hızlı Temsili Fotoğraf Seç (İsteğe Bağlı)</span>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <label class="relative border border-slate-700 rounded-lg overflow-hidden p-2 flex items-center space-x-2 bg-slate-900 hover:border-orange-600 cursor-pointer">
+                <input type="radio" name="form-image-url-preset" value="default_category" checked class="accent-orange-600">
+                <span class="text-[10px] text-slate-300 truncate">Varsayılan (Kategori Görseli)</span>
+              </label>
+              <label class="relative border border-slate-700 rounded-lg overflow-hidden p-2 flex items-center space-x-2 bg-slate-900 hover:border-orange-600 cursor-pointer">
+                <input type="radio" name="form-image-url-preset" value="estate_house" class="accent-orange-600">
+                <span class="text-[10px] text-slate-300">Emlak Binası</span>
+              </label>
+              <label class="relative border border-slate-700 rounded-lg overflow-hidden p-2 flex items-center space-x-2 bg-slate-900 hover:border-orange-600 cursor-pointer">
+                <input type="radio" name="form-image-url-preset" value="vehicle_bmw" class="accent-orange-600">
+                <span class="text-[10px] text-slate-300">Lüks Araç</span>
+              </label>
+              <label class="relative border border-slate-700 rounded-lg overflow-hidden p-2 flex items-center space-x-2 bg-slate-900 hover:border-orange-600 cursor-pointer">
+                <input type="radio" name="form-image-url-preset" value="electron_phone" class="accent-orange-600">
+                <span class="text-[10px] text-slate-300">Akıllı Telefon</span>
+              </label>
+              <label class="relative border border-slate-700 rounded-lg overflow-hidden p-2 flex items-center space-x-2 bg-slate-900 hover:border-orange-600 cursor-pointer">
+                <input type="radio" name="form-image-url-preset" value="clothing_jacket" class="accent-orange-600">
+                <span class="text-[10px] text-slate-300">Giyim / Ceket</span>
+              </label>
+            </div>
+          </div>
+          <div class="mt-3">
+            <input type="text" id="form-custom-image-url" placeholder="Veya özel bir görsel URL'si girin..." class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-2.5 rounded-lg focus:outline-none focus:border-orange-600">
+          </div>
+
+          <!-- AI Trust Score Analyzer Row -->
+          <div class="mt-4 bg-orange-950/20 border border-orange-900/50 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="space-y-1 text-center sm:text-left">
+              <span class="text-xs text-orange-400 font-extrabold flex items-center space-x-1 justify-center sm:justify-start">
+                <span class="material-icons-outlined animate-pulse text-sm">psychology</span>
+                <span>Yapay Zeka İçerik & Görsel Puanlayıcı</span>
+              </span>
+              <p class="text-[10px] text-slate-400">Yüklediğiniz resimlerin kalitesini, başlık ve açıklama uyumunu analiz ederek ilan güven puanını hesaplayın.</p>
+            </div>
+            <button type="button" onclick="evaluateListingQuality()" class="py-2 px-4 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-lg transition-all flex items-center space-x-1 flex-shrink-0">
+              <span class="material-icons-outlined text-xs">analytics</span>
+              <span>AI Puanı Hesapla</span>
+            </button>
+          </div>
+          
+          <div id="ai-evaluation-result" class="hidden mt-3 bg-slate-900/80 border border-slate-700 p-4 rounded-xl space-y-3">
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-slate-400">Yapay Zeka Güven & Dürüstlük Skoru:</span>
+              <span id="ai-evaluation-score" class="font-extrabold text-green-400">%92 Puan</span>
+            </div>
+            <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+              <div id="ai-evaluation-progress" class="h-full bg-green-500 rounded-full" style="width: 92%"></div>
+            </div>
+            <p id="ai-evaluation-feedback" class="text-[9px] text-slate-400 leading-normal"></p>
+          </div>
+        </div>
+
+        <!-- Showcase & Urgent Options (Admin Config Integration) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-700">
+          <label class="flex items-start space-x-3 bg-slate-900/30 border border-slate-700/50 p-4 rounded-xl cursor-pointer hover:border-orange-500/30 transition-all">
+            <input type="checkbox" id="form-is-showcase" class="mt-1 accent-orange-600">
+            <div>
+              <span class="block text-xs font-bold text-slate-200">Vitrin İlanı Olarak Öne Çıkar (+₺80)</span>
+              <span class="block text-[10px] text-slate-400 mt-1">İlanınız ana sayfadaki büyük 'Öne Çıkanlar' alanında kalıcı olarak listelenir.</span>
+            </div>
+          </label>
+          <label class="flex items-start space-x-3 bg-slate-900/30 border border-slate-700/50 p-4 rounded-xl cursor-pointer hover:border-orange-500/30 transition-all">
+            <input type="checkbox" id="form-is-urgent" class="mt-1 accent-orange-600">
+            <div>
+              <span class="block text-xs font-bold text-slate-200">Acil Satılık Rozeti Ekle (+₺99)</span>
+              <span class="block text-[10px] text-slate-400 mt-1">İlan kartınızda anında dikkat çeken kırmızı renkli bir acil rozeti görünür.</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="w-full py-4 gradient-accent text-white font-extrabold text-sm rounded-xl shadow-lg shadow-orange-600/30 hover:opacity-90 active:scale-[0.98] transition-all">
+          İlanı Kaydet ve Yayına Al
+        </button>
+      </form>
+    </section>
+
+    <!-- PAGE: ENTERPRISE SUPER ADMIN PANEL -->
+    <section id="page-admin" class="hidden space-y-8">
+      
+      <!-- Admin Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-slate-800 border border-slate-700/50 p-6 rounded-2xl shadow-xl flex items-center justify-between">
+          <div>
+            <span class="block text-xs text-slate-400 font-bold uppercase tracking-wider">Toplam Üye</span>
+            <span id="admin-total-users" class="block text-2xl font-black text-white mt-1">...</span>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-orange-600/10 flex items-center justify-center text-orange-500">
+            <span class="material-icons-outlined">people</span>
+          </div>
+        </div>
+        <div class="bg-slate-800 border border-slate-700/50 p-6 rounded-2xl shadow-xl flex items-center justify-between">
+          <div>
+            <span class="block text-xs text-slate-400 font-bold uppercase tracking-wider">Yayındaki İlanlar</span>
+            <span id="admin-total-listings" class="block text-2xl font-black text-white mt-1">...</span>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-orange-600/10 flex items-center justify-center text-orange-500">
+            <span class="material-icons-outlined">sell</span>
+          </div>
+        </div>
+        <div class="bg-slate-800 border border-slate-700/50 p-6 rounded-2xl shadow-xl flex items-center justify-between">
+          <div>
+            <span class="block text-xs text-slate-400 font-bold uppercase tracking-wider">Toplam Ciro</span>
+            <span class="block text-2xl font-black text-white mt-1">₺892.400</span>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-green-600/10 flex items-center justify-center text-green-500">
+            <span class="material-icons-outlined">payments</span>
+          </div>
+        </div>
+        <div class="bg-slate-800 border border-slate-700/50 p-6 rounded-2xl shadow-xl flex items-center justify-between">
+          <div>
+            <span class="block text-xs text-slate-400 font-bold uppercase tracking-wider">Fiyat Sapması</span>
+            <span class="block text-2xl font-black text-orange-500 mt-1">Düşük Risk</span>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-blue-600/10 flex items-center justify-center text-blue-500">
+            <span class="material-icons-outlined">psychology</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live User / Moderation Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- User Audit Section -->
+        <div class="lg:col-span-8 bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+            <h3 class="text-md font-extrabold text-white">Platform Üye Yönetimi (Rol & KYC Denetimi)</h3>
+            <span class="bg-slate-900 border border-slate-700 text-slate-400 font-bold text-[10px] px-2 py-0.5 rounded">MODERASYON</span>
+          </div>
+          
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="text-slate-400 font-bold uppercase tracking-wider border-b border-slate-700">
+                  <th class="py-3 px-4">Kullanıcı Bilgisi</th>
+                  <th class="py-3 px-4">İrtibat</th>
+                  <th class="py-3 px-4">Rol</th>
+                  <th class="py-3 px-4">KYC Durumu</th>
+                  <th class="py-3 px-4 text-right">Eylemler</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-table-body">
+                <!-- Loaded dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Netgsm / SMS Integration Config -->
+        <div class="lg:col-span-4 bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl space-y-6">
+          <div class="border-b border-slate-700 pb-3">
+            <h3 class="text-md font-extrabold text-white flex items-center space-x-1">
+              <span class="material-icons-outlined text-sm text-orange-500">sms</span>
+              <span>Netgsm SMS Gateway Ayarları</span>
+            </h3>
+            <p class="text-[10px] text-slate-400 mt-1">Platformun OTP doğrulama sistemi bu ağ geçidi üzerinden yürütülür.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-[10px] text-slate-400 font-bold uppercase mb-1">Usercode (Abone No)</label>
+              <input type="text" id="admin-netgsm-user" placeholder="Netgsm Abone Numarası" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2.5 rounded-lg focus:outline-none focus:border-orange-600">
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 font-bold uppercase mb-1">Password (Netgsm Şifre)</label>
+              <input type="password" id="admin-netgsm-pass" placeholder="Ağ Geçidi Şifresi" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2.5 rounded-lg focus:outline-none focus:border-orange-600">
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 font-bold uppercase mb-1">Mesaj Başlığı (Header)</label>
+              <input type="text" id="admin-netgsm-header" placeholder="NETGSM veya Onaylı Başlığınız" class="w-full bg-slate-900 border border-slate-700 text-slate-300 text-xs p-2.5 rounded-lg focus:outline-none focus:border-orange-600">
+            </div>
+            <div class="flex items-center justify-between bg-slate-900/50 p-3 rounded-lg border border-slate-700">
+              <span class="text-xs font-bold text-slate-300">Ağ Geçidini Aktifleştir</span>
+              <input type="checkbox" id="admin-netgsm-enabled" class="accent-orange-600 w-4 h-4">
+            </div>
+            <button onclick="saveAdminGatewaySettings()" class="w-full py-2.5 gradient-accent text-white font-bold text-xs rounded-lg shadow hover:opacity-90 active:scale-95 transition-all">
+              Ağ Geçidi Yapılandırmasını Kaydet
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Realtime Audit Log Stream -->
+      <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+          <h3 class="text-md font-extrabold text-white flex items-center space-x-2">
+            <span class="material-icons-outlined text-orange-500 animate-spin">sync</span>
+            <span>Real-time System Audit Feed (Canlı Akış Günlüğü)</span>
+          </h3>
+          <span class="text-[10px] text-slate-400">Aktif veri akışları gerçek zamanlı izleniyor...</span>
+        </div>
+        <div id="admin-system-logs-container" class="space-y-2 max-h-60 overflow-y-auto">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- AUTHENTICATION DIALOG / MODAL Overlay -->
+  <div id="auth-modal-overlay" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-2xl overflow-hidden p-6 shadow-2xl relative space-y-6">
+      <button onclick="toggleAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+        <span class="material-icons-outlined">close</span>
+      </button>
+
+      <!-- Centered brand logo -->
+      <div class="flex justify-center pt-2">
+        <img src="assets/satgelsinlogov2.png" alt="Sat Gelsin Logo" class="h-12 w-auto object-contain">
+      </div>
+
+      <!-- Toggle Switch for Sign In / Sign Up -->
+      <div class="flex bg-slate-900 p-1 rounded-lg">
+        <button id="auth-tab-login" onclick="switchAuthTab('login')" class="flex-1 text-center py-2 text-xs font-bold rounded-md bg-orange-600 text-white transition-all">Giriş Yap</button>
+        <button id="auth-tab-register" onclick="switchAuthTab('register')" class="flex-1 text-center py-2 text-xs font-bold rounded-md text-slate-400 transition-all">Kayıt Ol</button>
+      </div>
+
+      <!-- Login Form Content -->
+      <div id="auth-form-login" class="space-y-4">
+        <h3 class="text-lg font-extrabold text-white">Hoş Geldiniz</h3>
+        <p class="text-xs text-slate-400">Sat Gelsin platformunda işlem yapabilmek için lütfen giriş yapın.</p>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">E-Posta Adresi</label>
+            <input type="email" id="login-email" placeholder="example@gmail.com" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">Şifre</label>
+            <input type="password" id="login-password" placeholder="••••••••" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+          </div>
+          <button onclick="handleEmailLogin()" class="w-full py-3 gradient-accent text-white font-bold text-xs rounded-lg hover:opacity-90 transition-all">Giriş Yap</button>
+        </div>
+      </div>
+
+      <!-- Register Form Content -->
+      <div id="auth-form-register" class="hidden space-y-4">
+        <h3 class="text-lg font-extrabold text-white">Yeni Hesap Oluştur</h3>
+        <p class="text-xs text-slate-400">Hızlıca kaydolun ve saniyeler içinde ilanınızı yayınlamaya başlayın.</p>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">Adınız Soyadınız</label>
+            <input type="text" id="register-name" placeholder="Ad Soyad" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">Telefon Numarası</label>
+            <input type="text" id="register-phone" placeholder="+90 555 123 45 67" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">E-Posta Adresi</label>
+            <input type="email" id="register-email" placeholder="example@gmail.com" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">Şifre (Min 6 Karakter)</label>
+            <input type="password" id="register-password" placeholder="••••••••" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+          </div>
+          <button onclick="handleEmailRegister()" class="w-full py-3 gradient-accent text-white font-bold text-xs rounded-lg hover:opacity-90 transition-all">Kayıt Ol</button>
+        </div>
+      </div>
+
+      <!-- Third-party Social Login -->
+      <div class="pt-4 border-t border-slate-700 space-y-3">
+        <button onclick="handleGoogleLogin()" class="w-full py-3 bg-slate-900 border border-slate-700 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-lg transition-all flex items-center justify-center space-x-2">
+          <i class="fa-brands fa-google text-orange-500"></i>
+          <span>Google ile Giriş Yap</span>
+        </button>
+        <p class="text-[10px] text-center text-slate-500">Devam ederek kullanım koşullarını kabul etmiş olursunuz.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT MODAL OVERLAY -->
+  <div id="payment-modal-overlay" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+    <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-6 animate-scale-in">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+        <h3 class="text-md font-extrabold text-white flex items-center space-x-1.5">
+          <span class="material-icons-outlined text-orange-500">payments</span>
+          <span>Güvenli Reklam Ödeme Alanı</span>
+        </h3>
+        <button onclick="closePaymentModal()" class="text-slate-400 hover:text-white"><span class="material-icons">close</span></button>
+      </div>
+      
+      <div class="space-y-4">
+        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-750 space-y-2 text-xs">
+          <div class="flex justify-between text-slate-400">
+            <span>Standart Yayınlama</span>
+            <span class="font-bold text-white">Ücretsiz</span>
+          </div>
+          <div id="pay-showcase-row" class="hidden flex justify-between text-slate-400">
+            <span>Vitrin İlanı Öne Çıkarma</span>
+            <span class="font-bold text-orange-400">₺80.00</span>
+          </div>
+          <div id="pay-urgent-row" class="hidden flex justify-between text-slate-400">
+            <span>Acil Satılık Rozeti</span>
+            <span class="font-bold text-red-400">₺99.00</span>
+          </div>
+          <div class="border-t border-slate-800 pt-2 flex justify-between text-sm font-black">
+            <span class="text-slate-300">Toplam Tutar</span>
+            <span id="pay-total-amount" class="text-orange-500">₺0.00</span>
+          </div>
+        </div>
+        
+        <!-- Credit Card Fields -->
+        <div class="space-y-3">
+          <div>
+            <label class="block text-[10px] text-slate-400 font-bold uppercase mb-1">Kart Üzerindeki İsim</label>
+            <input type="text" id="pay-card-name" placeholder="Ahmet Yılmaz" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 font-bold uppercase mb-1">Kart Numarası</label>
+            <input type="text" id="pay-card-number" placeholder="4355 1200 4566 1234" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] text-slate-400 font-bold uppercase mb-1">S.K.T (AA/YY)</label>
+              <input type="text" id="pay-card-expiry" placeholder="12/28" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 font-bold uppercase mb-1">CVV / CVC</label>
+              <input type="password" id="pay-card-cvv" placeholder="***" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs p-3 rounded-lg focus:outline-none focus:border-orange-600">
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <button onclick="processAdPayment()" class="w-full py-3.5 bg-green-600 hover:bg-green-700 text-white font-black text-xs rounded-xl transition-all flex items-center justify-center space-x-1.5 shadow-lg">
+        <span class="material-icons">verified_user</span>
+        <span>Ödemeyi Tamamla & Yayına Al</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- AI PRICE ESTIMATOR MODAL -->
+  <div id="price-predictor-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm hidden">
+    <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/80 rounded-3xl max-w-md w-full p-6 shadow-2xl relative space-y-5 animate-scale-in">
+      <button onclick="closePricePredictor()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-750 transition-all">
+        <span class="material-icons-outlined text-lg">close</span>
+      </button>
+
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center space-x-1 bg-amber-500/10 text-amber-500 text-[10px] font-black px-2.5 py-0.5 rounded-full border border-amber-500/25">
+          <span class="material-icons-outlined text-xs">psychology</span>
+          <span>YAPAY ZEKA FİYAT TAHMİNİ</span>
+        </div>
+        <h3 class="text-lg font-black tracking-tight text-slate-800 dark:text-white font-display">Akıllı Değerleme</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Ürününüzün pazar değerini, platformdaki benzer ilanları ve durum analizini yaparak anında öğrenin.</p>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1.5">Kategori Seçin</label>
+          <select id="predict-category" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs p-3.5 rounded-xl focus:outline-none focus:border-[#E65100]">
+            <option value="Araç">Araç</option>
+            <option value="Telefon">Telefon</option>
+            <option value="Elektronik">Elektronik</option>
+            <option value="Ev Eşyası">Ev Eşyası</option>
+            <option value="Emlak">Emlak</option>
+            <option value="Giyim">Giyim</option>
+            <option value="Motosiklet">Motosiklet</option>
+            <option value="Diğer">Diğer</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1.5">Ürünün Durumu</label>
+          <div class="grid grid-cols-3 gap-2" id="predict-condition-selector">
+            <button onclick="setPredictCondition('Sıfır')" class="predict-cond-btn p-3 rounded-xl border border-slate-250 dark:border-slate-750 text-xs font-bold text-slate-600 dark:text-slate-350 bg-slate-50 dark:bg-slate-900 hover:border-[#E65100] transition-all" data-cond="Sıfır">Sıfır / Kutulu</button>
+            <button onclick="setPredictCondition('Az Kullanılmış')" class="predict-cond-btn p-3 rounded-xl border border-[#E65100] text-xs font-bold text-white bg-[#E65100] transition-all" data-cond="Az Kullanılmış">Temiz</button>
+            <button onclick="setPredictCondition('Yıpranmış')" class="predict-cond-btn p-3 rounded-xl border border-slate-250 dark:border-slate-750 text-xs font-bold text-slate-600 dark:text-slate-350 bg-slate-50 dark:bg-slate-900 hover:border-[#E65100] transition-all" data-cond="Yıpranmış">Kullanılmış</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1.5">Kısa Açıklama veya Marka (Opsiyonel)</label>
+          <input type="text" id="predict-detail" placeholder="Örn: iPhone 13 Pro 128GB" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs p-3.5 rounded-xl focus:outline-none focus:border-[#E65100]">
+        </div>
+
+        <!-- ESTIMATED RESULT CARD -->
+        <div id="predict-result-card" class="bg-gradient-to-br from-slate-905 to-slate-950 border border-slate-800 rounded-2xl p-5 hidden text-center space-y-3">
+          <p class="text-[10px] text-amber-500 font-bold uppercase tracking-widest">YAPAY ZEKA ÖNERİLEN FİYAT ARALIĞI</p>
+          <div class="space-y-1">
+            <span id="predict-price-range" class="text-2xl font-black text-white font-display">₺15,000 - ₺18,500</span>
+            <p id="predict-market-demand" class="text-[10px] text-green-400 font-bold">Pazar Talebi: Yüksek (%84 Alıcı İlgi Puanı)</p>
+          </div>
+          <p class="text-[10px] text-slate-400 leading-normal">Bu aralık, platformdaki son ilanlar ve kategori ortalamaları baz alınarak akıllı algoritmamız tarafından hesaplanmıştır.</p>
+        </div>
+
+        <button onclick="calculateAiPriceEstimate()" class="w-full py-4 bg-[#E65100] hover:bg-[#F57C00] text-white font-black text-xs sm:text-sm rounded-xl shadow-xl shadow-orange-900/10 transition-all flex items-center justify-center space-x-2">
+          <span class="material-icons-outlined text-sm">psychology</span>
+          <span>Fiyatı Tahmin Et</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 border-t border-slate-900 py-12 mt-12 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="space-y-4">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 rounded-lg bg-orange-600 flex items-center justify-center">
+            <span class="material-icons-outlined text-white text-lg">sell</span>
+          </div>
+          <span class="text-md font-extrabold text-white">SatGelsin</span>
+        </div>
+        <p class="text-slate-500 leading-relaxed">
+          Yapay zeka desteğiyle ilan yayınlamayı çocuk oyuncağı haline getiren, kiralama, satış ve takas imkanlarıyla donatılmış akıllı ve güvenilir pazar yeri platformu.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-widest mb-4">Hızlı Gezinti</h4>
+        <ul class="space-y-2 font-medium">
+          <li><a href="#home" onclick="navigateToPage('home'); return false;" class="hover:text-white transition-colors">Ana Sayfa</a></li>
+          <li><a href="#home" onclick="filterByType('Sat'); return false;" class="hover:text-white transition-colors">Satılık İlanlar</a></li>
+          <li><a href="#home" onclick="filterByType('Kirala'); return false;" class="hover:text-white transition-colors">Kiralık İlanlar</a></li>
+          <li><a href="#home" onclick="filterByType('Takas'); return false;" class="hover:text-white transition-colors">Takaslık Eşyalar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-widest mb-4">Müşteri Güvenliği</h4>
+        <ul class="space-y-2 font-medium">
+          <li><a href="#" class="hover:text-white transition-colors">Kimlik Doğrulama (KYC)</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Yapay Zeka Güven Analizörü</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Dolandırıcılık Önleme Sistemi</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Sık Sorulan Sorular</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold text-slate-200 uppercase tracking-widest mb-4">İletişim & Destek</h4>
+        <p class="leading-relaxed text-slate-500 mb-2">Destek talepleri veya kurumsal anlaşmalar için doğrudan mail gönderebilirsiniz.</p>
+        <p class="font-bold text-white mb-2">destek@satgelsin.com</p>
+        <p class="text-[10px] text-slate-600">© 2026 Sat Gelsin Inc. Tüm Hakları Saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FIXED BOTTOM NAVIGATION (MOBILE PORTRAIT ONLY - MATCHING SCREENSHOT) -->
+  <div class="fixed bottom-0 left-0 right-0 z-50 bg-[#0F172A]/95 backdrop-blur-md border-t border-[#1E293B] md:hidden pb-safe">
+    <div class="max-w-md mx-auto flex items-center justify-between px-6 py-2">
+      <!-- Ana Sayfa -->
+      <button onclick="navigateToPage('home')" class="nav-btn-mobile flex flex-col items-center justify-center w-12 py-1 text-[#E65100] font-black text-[10px] transition-all" data-page="home">
+        <span class="material-icons-outlined text-xl">home</span>
+        <span class="mt-0.5">Ana Sayfa</span>
+      </button>
+
+      <!-- Kategoriler -->
+      <button onclick="toggleAdvancedFilters()" class="nav-btn-mobile flex flex-col items-center justify-center w-12 py-1 text-slate-400 font-bold text-[10px] transition-all" data-page="filters">
+        <span class="material-icons-outlined text-xl">grid_view</span>
+        <span class="mt-0.5">Kategoriler</span>
+      </button>
+
+      <!-- Centered Orange Plus Protruding Button -->
+      <div class="relative -top-5">
+        <button onclick="openAddListingPage()" class="w-14 h-14 rounded-full bg-gradient-to-r from-orange-500 to-[#E65100] text-white flex items-center justify-center shadow-xl shadow-orange-600/35 hover:scale-105 active:scale-95 transition-all border-4 border-[#0F172A]">
+          <span class="material-icons-outlined text-2xl font-black">add</span>
+        </button>
+      </div>
+
+      <!-- Mesajlar -->
+      <button onclick="navigateToPage('chat')" class="nav-btn-mobile flex flex-col items-center justify-center w-12 py-1 text-slate-400 font-bold text-[10px] transition-all" data-page="chat">
+        <span class="material-icons-outlined text-xl">chat_bubble_outline</span>
+        <span class="mt-0.5">Mesajlar</span>
+      </button>
+
+      <!-- Profil -->
+      <button onclick="navigateToPage('profile')" class="nav-btn-mobile flex flex-col items-center justify-center w-12 py-1 text-slate-400 font-bold text-[10px] transition-all" data-page="profile">
+        <span class="material-icons-outlined text-xl">person</span>
+        <span class="mt-0.5">Profil</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="h-20 md:hidden"></div> <!-- Spacing wrapper to prevent bottom bar overlap on mobile -->
+
+  <!-- SCRIPT BLOCK: REALTIME BACKEND SYNC AND CONTROLS -->
+  <script src="app.js"></script>
+</body>
+</html>
